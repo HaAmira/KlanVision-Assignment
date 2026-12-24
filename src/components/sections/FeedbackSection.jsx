@@ -1,5 +1,6 @@
 import { MessageSquarePlus, Quote, ShieldCheck } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading.jsx';
+import Reveal from '../ui/Reveal.jsx';
 import { FEEDBACK_PILLARS } from '../../data/tradeData.js';
 
 /**
@@ -17,7 +18,7 @@ export default function FeedbackSection({ onOpenModal }) {
       className="py-20 lg:py-24 bg-surface-slate border-b border-slate-200/80"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <SectionHeading
             id="feedback-heading"
             eyebrow="Authentic Partner Feedback"
@@ -32,23 +33,25 @@ export default function FeedbackSection({ onOpenModal }) {
             <MessageSquarePlus className="w-4 h-4" aria-hidden="true" />
             Submit Verified Feedback
           </button>
-        </div>
+        </Reveal>
 
         {/* Integrity Notice Banner */}
-        <div className="mb-8 rounded-xl border border-cyan-200 bg-cyan-50/70 px-5 py-4 flex items-start sm:items-center gap-3 text-sm text-navy-900">
+        <Reveal delay={70} className="mb-8 rounded-xl border border-cyan-200 bg-cyan-50/70 px-5 py-4 flex items-start sm:items-center gap-3 text-sm text-navy-900">
           <ShieldCheck className="w-5 h-5 text-neon-cyan shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
           <p className="leading-relaxed">
             <strong>Transparency Policy:</strong> This feedback layout contains{' '}
             <span className="font-semibold">zero fabricated testimonials</span>. Authorized partner comments are populated strictly after written verification and publication consent.
           </p>
-        </div>
+        </Reveal>
 
         {/* 3 Structured Feedback Slots Designed for Authentic Reviews */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {FEEDBACK_PILLARS.map((slot) => (
-            <figure
+          {FEEDBACK_PILLARS.map((slot, idx) => (
+            <Reveal
+              as="figure"
               key={slot.id}
-              className="flex flex-col justify-between rounded-2xl border border-dashed border-slate-300 bg-white p-7"
+              delay={idx * 70}
+              className="corporate-card flex flex-col justify-between rounded-2xl border border-dashed border-slate-300 bg-white p-7 hover:border-neon-cyan/60 hover:shadow-md"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-5">
@@ -79,7 +82,7 @@ export default function FeedbackSection({ onOpenModal }) {
                   Add Review
                 </button>
               </figcaption>
-            </figure>
+            </Reveal>
           ))}
         </div>
       </div>

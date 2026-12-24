@@ -17,6 +17,7 @@ import FeedbackSection from './components/sections/FeedbackSection.jsx';
 import BusinessEnquirySection from './components/sections/BusinessEnquirySection.jsx';
 import CorporateFooter from './components/sections/CorporateFooter.jsx';
 import EnquiryModal from './components/ui/EnquiryModal.jsx';
+import BackToTop from './components/ui/BackToTop.jsx';
 
 /**
  * Neon Global Trade — Corporate Homepage
@@ -101,6 +102,9 @@ export default function App() {
 
       {/* Shared Native <dialog> Modal for Quotes, Partnerships, Specs & Feedback */}
       <EnquiryModal modalState={modalState} onClose={handleCloseModal} />
+
+      {/* Scroll-position-aware Back to Top control */}
+      <BackToTop />
     </div>
   );
 }

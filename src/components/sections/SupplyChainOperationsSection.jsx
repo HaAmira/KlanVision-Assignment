@@ -10,6 +10,7 @@ import {
   Warehouse,
 } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading.jsx';
+import Reveal from '../ui/Reveal.jsx';
 import { SUPPLY_CHAIN_OPERATIONS } from '../../data/tradeData.js';
 
 const ICON_MAP = {
@@ -41,30 +42,32 @@ export default function SupplyChainOperationsSection() {
       className="py-20 lg:py-24 bg-surface-slate border-y border-slate-200/80"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          id="supply-chain-heading"
-          eyebrow="Integrated Operations Flow"
-          title="End-to-End Logistics Supply Chain Operations"
-          description="Eight coordinated operational stages connect upstream sourcing directly to downstream delivery, keeping ownership clear from start to finish."
-          align="center"
-          className="mb-14"
-        />
+        <Reveal>
+          <SectionHeading
+            id="supply-chain-heading"
+            eyebrow="Integrated Operations Flow"
+            title="End-to-End Logistics Supply Chain Operations"
+            description="Eight coordinated operational stages connect upstream sourcing directly to downstream delivery, keeping ownership clear from start to finish."
+            align="center"
+            className="mb-14"
+          />
+        </Reveal>
 
         {/* Desktop connected grid / Mobile stacked list */}
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Eight supply chain operations stages">
-          {SUPPLY_CHAIN_OPERATIONS.map((item) => {
+          {SUPPLY_CHAIN_OPERATIONS.map((item, idx) => {
             const Icon = ICON_MAP[item.icon] || Ship;
             const isSelected = item.step === activeStep;
             return (
-              <li key={item.step} className="relative">
+              <Reveal as="li" key={item.step} delay={idx * 45} className="relative">
                 <button
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setActiveStep(item.step)}
-                  className={`w-full h-full text-left rounded-2xl border p-5 transition cursor-pointer flex flex-col ${
+                  className={`corporate-card w-full h-full text-left rounded-2xl border p-5 cursor-pointer flex flex-col ${
                     isSelected
                       ? 'bg-navy-900 border-navy-900 text-white shadow-lg shadow-navy-900/15'
-                      : 'bg-white border-slate-200 text-slate-900 hover:border-neon-cyan/60'
+                      : 'bg-white border-slate-200 text-slate-900 hover:border-neon-cyan/60 hover:shadow-md'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -98,15 +101,16 @@ export default function SupplyChainOperationsSection() {
                     {item.detail}
                   </p>
                 </button>
-              </li>
+              </Reveal>
             );
           })}
         </ol>
 
         {/* Active Stage Progress Strip */}
         <div
+          key={current.step}
           aria-live="polite"
-          className="mt-8 rounded-xl bg-white border border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className="animate-panel-swap mt-8 rounded-xl bg-white border border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-navy-900 text-neon-glow font-mono text-xs font-bold tabular-nums shrink-0">

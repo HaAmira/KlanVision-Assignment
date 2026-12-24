@@ -132,7 +132,9 @@ export default function HeroSection({ onOpenModal }) {
             <img
               src={slide.image}
               alt={slide.alt}
-              className="w-full h-full object-cover object-center"
+              className={`w-full h-full object-cover object-center ${
+                index === activeSlide ? 'animate-hero-media' : ''
+              }`}
               loading={index === 0 ? 'eager' : 'lazy'}
               fetchPriority={index === 0 ? 'high' : 'low'}
             />
@@ -157,39 +159,44 @@ export default function HeroSection({ onOpenModal }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Headline, Value Highlights & CTAs */}
           <div className="lg:col-span-7 space-y-6">
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-cyan-400/30 bg-navy-900/75 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-neon-glow backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-neon-glow" aria-hidden="true" />
-              {currentSlide.eyebrow}
-            </p>
+            <div key={currentSlide.id} className="space-y-6 animate-panel-swap">
+              <p className="animate-hero-enter inline-flex items-center gap-2.5 rounded-full border border-cyan-400/30 bg-navy-900/75 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-neon-glow backdrop-blur-sm">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="animate-signal-ping absolute inline-flex h-full w-full rounded-full bg-neon-glow opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-neon-glow" />
+                </span>
+                {currentSlide.eyebrow}
+              </p>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.08] text-white">
-              {currentSlide.headline}
-            </h1>
+              <h1 className="animate-hero-enter-delay-1 text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.08] text-white">
+                {currentSlide.headline}
+              </h1>
 
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
-              {currentSlide.summary}
-            </p>
+              <p className="animate-hero-enter-delay-2 text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                {currentSlide.summary}
+              </p>
+            </div>
 
             {/* Primary CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            <div className="animate-hero-enter-delay-3 flex flex-wrap items-center gap-3.5 pt-1">
               <button
                 type="button"
                 onClick={() => onOpenModal('quote')}
-                className="inline-flex items-center gap-2 rounded-lg bg-neon-cyan px-6 py-3.5 text-sm font-semibold text-white hover:bg-cyan-500 transition shadow-lg shadow-cyan-950/30 cursor-pointer"
+                className="group inline-flex items-center gap-2 rounded-lg bg-neon-cyan px-6 py-3.5 text-sm font-semibold text-white hover:bg-cyan-500 hover:shadow-xl hover:shadow-cyan-950/40 transition shadow-lg shadow-cyan-950/30 cursor-pointer"
               >
                 Request a Trade Quote
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
               </button>
               <a
                 href="#products"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/18 backdrop-blur-sm transition"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/18 hover:border-white/40 backdrop-blur-sm transition"
               >
                 Explore Product Portfolio
               </a>
             </div>
 
             {/* Export / Import / Logistics Highlights */}
-            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/15">
+            <dl key={`hl-${currentSlide.id}`} className="animate-panel-swap grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/15">
               {currentSlide.highlights.map((item, idx) => {
                 const Icon = idx === 0 ? Ship : idx === 1 ? ShieldCheck : Globe2;
                 return (
@@ -254,7 +261,7 @@ export default function HeroSection({ onOpenModal }) {
           </div>
 
           {/* Right: Interactive Shipment & Trade Enquiry Panel */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 animate-hero-enter-delay-2">
             <div className="rounded-2xl bg-white text-slate-900 shadow-2xl border border-slate-200/90 overflow-hidden">
               <div className="bg-slate-50 px-6 pt-5 pb-4 border-b border-slate-200">
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-neon-cyan">
@@ -296,7 +303,7 @@ export default function HeroSection({ onOpenModal }) {
 
               <div className="p-6">
                 {panelResult ? (
-                  <div role="status" aria-live="polite" className="py-5 text-center space-y-3">
+                  <div role="status" aria-live="polite" className="animate-panel-swap py-5 text-center space-y-3">
                     <div className="mx-auto w-12 h-12 rounded-full bg-cyan-50 text-neon-cyan flex items-center justify-center border border-cyan-200">
                       <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
                     </div>

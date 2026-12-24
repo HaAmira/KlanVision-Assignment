@@ -7,6 +7,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading.jsx';
+import Reveal from '../ui/Reveal.jsx';
 import { QUALITY_ASSURANCE_STEPS } from '../../data/tradeData.js';
 
 const ICON_MAP = { Microscope, Building2, Ruler, Package, CheckCircle2 };
@@ -24,7 +25,7 @@ export default function QualityAssuranceSection() {
       className="py-20 lg:py-24 bg-white"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <SectionHeading
             id="quality-heading"
             eyebrow="Inspection Discipline"
@@ -39,15 +40,16 @@ export default function QualityAssuranceSection() {
               Checks reflect agreed purchase order specs &amp; packing sheets.
             </span>
           </div>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-          {QUALITY_ASSURANCE_STEPS.map((item) => {
+          {QUALITY_ASSURANCE_STEPS.map((item, idx) => {
             const Icon = ICON_MAP[item.icon] || CheckCircle2;
             return (
-              <div
+              <Reveal
                 key={item.step}
-                className="rounded-2xl border border-slate-200 bg-surface-slate/65 p-6 flex flex-col justify-between hover:bg-white hover:border-neon-cyan/60 hover:shadow-md transition"
+                delay={idx * 65}
+                className="corporate-card rounded-2xl border border-slate-200 bg-surface-slate/65 p-6 flex flex-col justify-between hover:bg-white hover:border-neon-cyan/60 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -67,7 +69,7 @@ export default function QualityAssuranceSection() {
                 </div>
 
                 <div className="mt-5 h-1 w-10 rounded-full bg-cyan-200" aria-hidden="true" />
-              </div>
+              </Reveal>
             );
           })}
         </div>

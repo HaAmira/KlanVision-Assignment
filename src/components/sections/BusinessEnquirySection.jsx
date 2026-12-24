@@ -9,6 +9,7 @@ import {
   Send,
 } from 'lucide-react';
 import { BRAND, PRODUCT_CATEGORIES } from '../../data/tradeData.js';
+import Reveal from '../ui/Reveal.jsx';
 import { submitTradeEnquiry } from '../../services/api.js';
 
 /**
@@ -64,7 +65,7 @@ export default function BusinessEnquirySection({ onOpenModal }) {
       className="py-20 lg:py-24 bg-white"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-navy-950 text-white overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+        <Reveal variant="scale" className="rounded-3xl bg-navy-950 text-white overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12">
           {/* Left CTA & Desk Details */}
           <div className="lg:col-span-5 p-8 sm:p-10 lg:p-12 bg-corporate-grid relative flex flex-col justify-between gap-10">
             <div className="space-y-5">
@@ -90,7 +91,7 @@ export default function BusinessEnquirySection({ onOpenModal }) {
                   className="inline-flex items-center justify-between rounded-lg bg-neon-cyan px-5 py-3 text-sm font-semibold text-white hover:bg-cyan-500 transition cursor-pointer"
                 >
                   <span>Request a Quote</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -98,7 +99,7 @@ export default function BusinessEnquirySection({ onOpenModal }) {
                   className="inline-flex items-center justify-between rounded-lg border border-white/25 bg-white/8 px-5 py-3 text-sm font-semibold text-white hover:bg-white/15 transition cursor-pointer"
                 >
                   <span>Become a Partner</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
                 </button>
                 <a
                   href="#contact-form"
@@ -140,7 +141,7 @@ export default function BusinessEnquirySection({ onOpenModal }) {
             </p>
 
             {result ? (
-              <div role="status" aria-live="polite" className="rounded-2xl border border-cyan-200 bg-cyan-50/50 p-8 text-center space-y-4">
+              <div role="status" aria-live="polite" className="animate-panel-swap rounded-2xl border border-cyan-200 bg-cyan-50/50 p-8 text-center space-y-4">
                 <div className="mx-auto w-14 h-14 rounded-full bg-white border border-cyan-200 flex items-center justify-center text-neon-cyan">
                   <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
                 </div>
@@ -349,7 +350,7 @@ export default function BusinessEnquirySection({ onOpenModal }) {
               </form>
             )}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -8,6 +8,7 @@ import {
   Info,
 } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading.jsx';
+import Reveal from '../ui/Reveal.jsx';
 import { CUSTOMS_PILLARS, HS_REFERENCE_CHAPTERS } from '../../data/tradeData.js';
 
 const ICON_MAP = { FileCheck2, BookOpenCheck, Hash, Calculator };
@@ -41,7 +42,7 @@ export default function CustomsComplianceSection() {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left: Heading + 4 Pillars */}
-          <div className="lg:col-span-7 space-y-8">
+          <Reveal variant="fade-left" className="lg:col-span-7 space-y-8">
             <SectionHeading
               id="customs-heading"
               eyebrow="Regulatory Readiness"
@@ -56,7 +57,7 @@ export default function CustomsComplianceSection() {
                 return (
                   <div
                     key={pillar.title}
-                    className="rounded-xl border border-white/12 bg-navy-900/80 p-6 hover:border-cyan-400/40 transition"
+                    className="corporate-card rounded-xl border border-white/12 bg-navy-900/80 p-6 hover:border-cyan-400/45 hover:bg-navy-900"
                   >
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/8 text-neon-glow border border-white/10">
                       <Icon className="w-5 h-5" aria-hidden="true" />
@@ -69,10 +70,10 @@ export default function CustomsComplianceSection() {
                 );
               })}
             </div>
-          </div>
+          </Reveal>
 
           {/* Right: Interactive HS Chapter Orientation Tool */}
-          <div className="lg:col-span-5">
+          <Reveal variant="fade-right" delay={110} className="lg:col-span-5">
             <div className="rounded-2xl border border-white/15 bg-navy-900/95 p-6 sm:p-7 shadow-2xl">
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -139,7 +140,7 @@ export default function CustomsComplianceSection() {
                 </span>
               </p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
