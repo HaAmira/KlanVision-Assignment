@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #050f1e;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #132d52;
+  --color-navy-700: #1d4070;
+  --color-neon-cyan: #0891b2;
+  --color-neon-glow: #22d3ee;
+  --color-surface-slate: #f4f7fa;
+  --color-border-subtle: #dce4ee;
+}
+
+:root {
+  --header-height: 4.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  font-family: var(--font-sans);
+  color: #1e293b;
+  background-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visually hidden accessibility utility (keeps focusable skip links visible on focus) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Global accessible focus ring */
+:where(a:any-link, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #0891b2;
+  outline-offset: 2px;
+}
+
+/* State-aware sticky header using scroll-state query + JS fallback class (.is-stuck) */
+.sticky-header-shell {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  container-type: scroll-state;
+  container-name: site-header-scroll;
+}
+
+.site-header-bar {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e2e8f0;
+  transition: background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+@container site-header-scroll scroll-state(stuck: top) {
+  .site-header-bar {
+    background-color: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 8px 28px -12px rgba(11, 31, 58, 0.16);
+    border-bottom-color: #cbd5e1;
+  }
+}
+
+.sticky-header-shell.is-stuck .site-header-bar {
+  background-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 8px 28px -12px rgba(11, 31, 58, 0.16);
+  border-bottom-color: #cbd5e1;
+}
+
+/* Modern native popover fallback styling */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.mobile-nav-popover:is(:popover-open, .\:popover-open) {
+  display: block;
+}
+
+/* Hero Carousel scroll-snap track */
+.hero-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.hero-track::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-track > .hero-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+/* Validate inputs strictly after interaction (:user-invalid) */
+.corporate-input:user-invalid {
+  border-color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+.corporate-input:user-invalid + .field-error-msg {
+  display: flex;
+}
+
+.field-error-msg {
+  display: none;
+}
+
+/* Native modal dialog scroll containment */
+dialog.neon-dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(44rem, calc(100vw - 2rem));
+  width: 100%;
+  max-height: calc(100dvh - 2.5rem);
+  overflow: visible;
+}
+
+dialog.neon-dialog::backdrop {
+  background: rgba(5, 15, 30, 0.68);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Subtle architectural grid background for authority bands */
+.bg-corporate-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 31, 58, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 31, 58, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

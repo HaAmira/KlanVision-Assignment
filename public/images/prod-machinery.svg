@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Editorial architectural illustration representing precision industrial machinery">
+  <defs>
+    <linearGradient id="bgMach" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8eef5" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0b1f3a" />
+    </linearGradient>
+    <linearGradient id="brushed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgMach)" />
+  <!-- Blueprint precision grid -->
+  <g stroke="#0b1f3a" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M0 500H800" />
+    <path d="M100 0V600M200 0V600M300 0V600M400 0V600M500 0V600M600 0V600M700 0V600" />
+  </g>
+  <rect y="465" width="800" height="135" fill="#bcc8d6" />
+
+  <!-- CNC Machine Chassis Silhouette -->
+  <rect x="130" y="135" width="380" height="330" rx="16" fill="url(#steel)" />
+  <rect x="158" y="165" width="230" height="190" rx="8" fill="#0f294a" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5" />
+  <!-- Gantry / Spindle inside viewport -->
+  <rect x="248" y="165" width="48" height="90" fill="url(#brushed)" />
+  <polygon points="260,255 284,255 276,292 268,292" fill="#22d3ee" />
+  <rect x="200" y="315" width="144" height="22" rx="3" fill="#64748b" />
+  <!-- Control Panel -->
+  <rect x="410" y="165" width="76" height="190" rx="6" fill="#0b1f3a" stroke="#475569" />
+  <rect x="422" y="182" width="52" height="44" rx="4" fill="#0891b2" opacity="0.55" />
+  <g fill="#cbd5e1" opacity="0.6">
+    <circle cx="432" cy="248" r="4" /><circle cx="448" cy="248" r="4" /><circle cx="464" cy="248" r="4" />
+    <circle cx="432" cy="268" r="4" /><circle cx="448" cy="268" r="4" /><circle cx="464" cy="268" r="4" />
+  </g>
+  <rect x="422" y="294" width="52" height="8" rx="4" fill="#22d3ee" opacity="0.8" />
+  <!-- Base vents -->
+  <g fill="#334155">
+    <rect x="160" y="388" width="220" height="10" rx="3" />
+    <rect x="160" y="408" width="220" height="10" rx="3" />
+    <rect x="160" y="428" width="220" height="10" rx="3" />
+  </g>
+
+  <!-- Foreground precision machined steel gear assembly -->
+  <g transform="translate(615, 360)">
+    <circle r="102" fill="url(#brushed)" stroke="#475569" stroke-width="2" />
+    <circle r="76" fill="#dce4ee" stroke="#64748b" stroke-width="1.5" />
+    <circle r="38" fill="#0b1f3a" />
+    <circle r="16" fill="#22d3ee" opacity="0.85" />
+    <g stroke="#0b1f3a" stroke-width="3" opacity="0.2">
+      <line x1="-60" y1="0" x2="-46" y2="0" />
+      <line x1="46" y1="0" x2="60" y2="0" />
+      <line x1="0" y1="-60" x2="0" y2="-46" />
+      <line x1="0" y1="46" x2="0" y2="60" />
+    </g>
+  </g>
+</svg>

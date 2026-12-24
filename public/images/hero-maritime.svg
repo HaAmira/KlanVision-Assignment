@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Abstract architectural illustration of maritime shipping routes and container vessel silhouette">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050f1e" />
+      <stop offset="55%" stop-color="#0b1f3a" />
+      <stop offset="100%" stop-color="#133459" />
+    </linearGradient>
+    <linearGradient id="seaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d2b4e" />
+      <stop offset="100%" stop-color="#040c18" />
+    </linearGradient>
+    <linearGradient id="glowArc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0" />
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1" />
+    </linearGradient>
+    <radialGradient id="horizonGlow" cx="72%" cy="62%" r="36%">
+      <stop offset="0%" stop-color="#0891b2" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#0b1f3a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#skyGrad)" />
+  <rect width="1600" height="900" fill="url(#horizonGlow)" />
+
+  <!-- Subtle meridian latitude grid -->
+  <g stroke="#22d3ee" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 160H1600M0 320H1600M0 480H1600M0 600H1600" />
+    <path d="M900 0V900M1080 0V900M1260 0V900M1440 0V900" />
+  </g>
+
+  <!-- Abstract trade route arcs converging toward port nodes -->
+  <g fill="none" stroke="url(#glowArc)" stroke-width="2">
+    <path d="M680 390 Q1020 110 1440 310" />
+    <path d="M740 500 Q1080 260 1540 430" stroke-opacity="0.65" />
+    <path d="M840 460 Q1160 180 1490 220" stroke-dasharray="6 8" stroke-opacity="0.55" />
+  </g>
+  <g fill="#22d3ee">
+    <circle cx="1060" cy="242" r="4" opacity="0.85" />
+    <circle cx="1275" cy="252" r="5" />
+    <circle cx="1440" cy="310" r="6" />
+    <circle cx="1440" cy="310" r="14" fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1.5" />
+  </g>
+
+  <!-- Ocean horizon band -->
+  <rect y="585" width="1600" height="315" fill="url(#seaGrad)" />
+  <line x1="0" y1="585" x2="1600" y2="585" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.5" />
+
+  <!-- Architectural stylized container vessel positioned on right side -->
+  <g transform="translate(830, 420)">
+    <!-- Hull -->
+    <polygon points="40,165 650,165 612,218 82,218" fill="#08172b" stroke="#1e4473" stroke-width="1.5" />
+    <rect x="65" y="165" width="560" height="10" fill="#0e7490" opacity="0.8" />
+    <!-- Bridge superstructure -->
+    <rect x="115" y="55" width="84" height="110" fill="#132d52" stroke="#335b8a" stroke-width="1.2" />
+    <rect x="102" y="42" width="110" height="16" fill="#1d4070" />
+    <rect x="128" y="68" width="58" height="8" fill="#22d3ee" opacity="0.65" />
+    <rect x="128" y="88" width="58" height="5" fill="#94a3b8" opacity="0.35" />
+    <rect x="128" y="102" width="58" height="5" fill="#94a3b8" opacity="0.35" />
+    <!-- Stacked intermodal containers -->
+    <g stroke="#08172b" stroke-width="1.5">
+      <!-- Row 1 -->
+      <rect x="220" y="132" width="76" height="33" fill="#0e7490" />
+      <rect x="298" y="132" width="76" height="33" fill="#1e3a5f" />
+      <rect x="376" y="132" width="76" height="33" fill="#0f766e" />
+      <rect x="454" y="132" width="76" height="33" fill="#334155" />
+      <rect x="532" y="132" width="72" height="33" fill="#1e3a5f" />
+      <!-- Row 2 -->
+      <rect x="220" y="99" width="76" height="33" fill="#1e3a5f" />
+      <rect x="298" y="99" width="76" height="33" fill="#0284c7" />
+      <rect x="376" y="99" width="76" height="33" fill="#1d4070" />
+      <rect x="454" y="99" width="76" height="33" fill="#0e7490" />
+      <rect x="532" y="99" width="60" height="33" fill="#334155" />
+      <!-- Row 3 -->
+      <rect x="236" y="66" width="60" height="33" fill="#334155" />
+      <rect x="298" y="66" width="76" height="33" fill="#155e75" />
+      <rect x="376" y="66" width="76" height="33" fill="#0e7490" />
+      <rect x="454" y="66" width="62" height="33" fill="#1e3a5f" />
+    </g>
+    <!-- Water reflection streaks -->
+    <g fill="#22d3ee" opacity="0.14">
+      <rect x="90" y="232" width="490" height="3" rx="1.5" />
+      <rect x="140" y="248" width="380" height="2.5" rx="1.25" />
+      <rect x="210" y="266" width="260" height="2" rx="1" />
+    </g>
+  </g>
+
+  <!-- Subtle distant crane silhouettes -->
+  <g stroke="#38bdf8" stroke-opacity="0.16" stroke-width="2" fill="none">
+    <path d="M1480 585V455M1480 475H1580M1515 585V455M1480 490L1515 455M1515 490L1480 455" />
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Editorial architectural illustration representing stacked metal ingots, steel sheets, and industrial raw materials">
+  <defs>
+    <linearGradient id="bgRaw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef2f6" />
+      <stop offset="100%" stop-color="#d2dbe5" />
+    </linearGradient>
+    <linearGradient id="ingotTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97757" />
+      <stop offset="100%" stop-color="#9a4a31" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgRaw)" />
+  <rect y="460" width="800" height="140" fill="#b8c5d4" />
+  <line x1="0" y1="460" x2="800" y2="460" stroke="#94a3b8" stroke-width="2" />
+
+  <!-- Industrial rolled steel & copper coils -->
+  <g transform="translate(260, 345)">
+    <ellipse cx="0" cy="0" rx="110" ry="118" fill="#1e293b" />
+    <ellipse cx="0" cy="0" rx="96" ry="104" fill="#334155" />
+    <ellipse cx="0" cy="0" rx="76" ry="84" fill="#475569" />
+    <ellipse cx="0" cy="0" rx="54" ry="60" fill="#64748b" />
+    <ellipse cx="0" cy="0" rx="34" ry="38" fill="#0b1f3a" />
+  </g>
+  <g transform="translate(465, 360)">
+    <ellipse cx="0" cy="0" rx="96" ry="102" fill="url(#copper)" />
+    <ellipse cx="0" cy="0" rx="78" ry="84" fill="#c26444" />
+    <ellipse cx="0" cy="0" rx="56" ry="60" fill="#a85035" />
+    <ellipse cx="0" cy="0" rx="30" ry="32" fill="#0b1f3a" />
+  </g>
+
+  <!-- Isometric brushed aluminum ingot stack -->
+  <g transform="translate(390, 145)">
+    <polygon points="0,120 130,60 280,115 150,175" fill="url(#ingotTop)" stroke="#64748b" stroke-width="1.2" />
+    <polygon points="0,120 150,175 150,220 0,165" fill="#94a3b8" stroke="#64748b" stroke-width="1.2" />
+    <polygon points="150,175 280,115 280,160 150,220" fill="#475569" stroke="#334155" stroke-width="1.2" />
+
+    <polygon points="35,70 155,15 285,65 165,120" fill="url(#ingotTop)" stroke="#64748b" stroke-width="1.2" />
+    <polygon points="35,70 165,120 165,158 35,108" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" />
+    <polygon points="165,120 285,65 285,103 165,158" fill="#64748b" stroke="#475569" stroke-width="1.2" />
+  </g>
+
+  <!-- Structural steel beam accent -->
+  <rect x="85" y="438" width="630" height="24" rx="2" fill="#0b1f3a" />
+  <rect x="85" y="438" width="630" height="4" fill="#0891b2" opacity="0.85" />
+</svg>
