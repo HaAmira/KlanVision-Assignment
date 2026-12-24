@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Clock, FileText, ArrowRight } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading.jsx';
+import Reveal from '../ui/Reveal.jsx';
 import { TRADE_DOCUMENTS } from '../../data/tradeData.js';
 
 /**
@@ -19,15 +20,17 @@ export default function DocumentationComplianceSection({ onOpenModal }) {
       className="py-20 lg:py-24 bg-white"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          id="documentation-heading"
-          eyebrow="Trade Paperwork Accuracy"
-          title="Documentation & Compliance"
-          description="Accurate documentation keeps cargo moving through banks, ports, and customs authorities without avoidable demurrage or amendment delays. Explore our core document coordination scope."
-          className="mb-12"
-        />
+        <Reveal>
+          <SectionHeading
+            id="documentation-heading"
+            eyebrow="Trade Paperwork Accuracy"
+            title="Documentation & Compliance"
+            description="Accurate documentation keeps cargo moving through banks, ports, and customs authorities without avoidable demurrage or amendment delays. Explore our core document coordination scope."
+            className="mb-12"
+          />
+        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <Reveal delay={80} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left Document Selector List */}
           <div
             role="tablist"
@@ -80,10 +83,11 @@ export default function DocumentationComplianceSection({ onOpenModal }) {
 
           {/* Right Document Specification Panel */}
           <div
+            key={currentDoc.id}
             id={`panel-${currentDoc.id}`}
             role="tabpanel"
             aria-labelledby={`tab-${currentDoc.id}`}
-            className="lg:col-span-7 rounded-2xl border border-slate-200 bg-light-grid bg-surface-slate/60 p-6 sm:p-8 lg:p-10 flex flex-col justify-between"
+            className="animate-panel-swap lg:col-span-7 rounded-2xl border border-slate-200 bg-light-grid bg-surface-slate/60 p-6 sm:p-8 lg:p-10 flex flex-col justify-between"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200">
@@ -142,11 +146,11 @@ export default function DocumentationComplianceSection({ onOpenModal }) {
                 className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-neon-cyan transition cursor-pointer"
               >
                 Request Checklist Review
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
               </button>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

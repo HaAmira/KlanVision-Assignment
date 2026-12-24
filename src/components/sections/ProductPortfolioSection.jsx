@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading.jsx';
+import Reveal from '../ui/Reveal.jsx';
 import { PRODUCT_CATEGORIES } from '../../data/tradeData.js';
 
 const FILTER_GROUPS = ['All', 'Commodities', 'Industrial', 'Apparel & Fabrics', 'Retail & FMCG'];
@@ -24,7 +25,7 @@ export default function ProductPortfolioSection({ onOpenModal }) {
       className="py-20 lg:py-24 bg-surface-slate border-y border-slate-200/80"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <SectionHeading
             id="products-heading"
             eyebrow="Multi-Category Trade"
@@ -57,14 +58,16 @@ export default function ProductPortfolioSection({ onOpenModal }) {
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
         {/* Product Portfolio Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((product) => (
-            <article
+        <div key={activeGroup} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.map((product, index) => (
+            <Reveal
+              as="article"
               key={product.id}
-              className="group flex flex-col rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:shadow-navy-900/8 hover:border-slate-300 transition"
+              delay={index * 65}
+              className="corporate-card group flex flex-col rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:shadow-navy-900/10 hover:border-slate-300"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-slate-200">
                 <img
@@ -109,7 +112,7 @@ export default function ProductPortfolioSection({ onOpenModal }) {
                   </button>
                 </div>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
 

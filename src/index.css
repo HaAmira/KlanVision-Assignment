@@ -17,6 +17,7 @@
 
 :root {
   --header-height: 4.5rem;
+  --ease-corporate: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -30,14 +31,6 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
 
@@ -72,7 +65,21 @@ h4 {
   outline-offset: 2px;
 }
 
-/* State-aware sticky header using scroll-state query + JS fallback class (.is-stuck) */
+/* Subtle tactile press feedback on buttons (compositor-only scale) */
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled) {
+    transition-property: color, background-color, border-color, box-shadow, opacity, scale, translate, transform;
+    transition-duration: 180ms;
+    transition-timing-function: var(--ease-corporate);
+  }
+  button:not(:disabled):active {
+    scale: 0.975;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* State-Aware Sticky Header                                                  */
+/* -------------------------------------------------------------------------- */
 .sticky-header-shell {
   position: sticky;
   top: 0;
@@ -86,32 +93,363 @@ h4 {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid #e2e8f0;
-  transition: background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  transition: background-color 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
 }
 
 @container site-header-scroll scroll-state(stuck: top) {
   .site-header-bar {
-    background-color: rgba(255, 255, 255, 0.98);
-    box-shadow: 0 8px 28px -12px rgba(11, 31, 58, 0.16);
+    background-color: rgba(255, 255, 255, 0.985);
+    box-shadow: 0 10px 30px -14px rgba(11, 31, 58, 0.18);
     border-bottom-color: #cbd5e1;
   }
 }
 
 .sticky-header-shell.is-stuck .site-header-bar {
-  background-color: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 8px 28px -12px rgba(11, 31, 58, 0.16);
+  background-color: rgba(255, 255, 255, 0.985);
+  box-shadow: 0 10px 30px -14px rgba(11, 31, 58, 0.18);
   border-bottom-color: #cbd5e1;
 }
 
-/* Modern native popover fallback styling */
+/* -------------------------------------------------------------------------- */
+/* Scroll Progress Indicator (Native CSS Scroll-Driven Animation + Fallback)  */
+/* -------------------------------------------------------------------------- */
+.scroll-progress-bar {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  height: 2.5px;
+  background: linear-gradient(90deg, #0b1f3a 0%, #0891b2 55%, #22d3ee 100%);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 50;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes neon-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: neon-scroll-progress auto linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Native Popover Drawer Entry & Exit Transitions                             */
+/* -------------------------------------------------------------------------- */
 @supports not selector(:popover-open) {
   [popover]:not(.\:popover-open) {
     display: none;
   }
 }
 
+.mobile-nav-popover {
+  transform-origin: top right;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-corporate);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav-popover {
+    transform: translateY(-8px) scale(0.97);
+  }
+}
+
 .mobile-nav-popover:is(:popover-open, .\:popover-open) {
   display: block;
+  opacity: 1;
+}
+
+@starting-style {
+  .mobile-nav-popover:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav-popover:is(:popover-open, .\:popover-open) {
+    transform: translateY(0) scale(1);
+  }
+  @starting-style {
+    .mobile-nav-popover:is(:popover-open, .\:popover-open) {
+      transform: translateY(-8px) scale(0.97);
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Native <dialog> Modal Entry & Exit Transitions (with data-closing fallback)*/
+/* -------------------------------------------------------------------------- */
+dialog.neon-dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(44rem, calc(100vw - 2rem));
+  width: 100%;
+  max-height: calc(100dvh - 2.5rem);
+  overflow: visible;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 260ms;
+  transition-timing-function: var(--ease-corporate);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.neon-dialog:modal {
+    transform: translateY(14px) scale(0.965);
+  }
+}
+
+dialog.neon-dialog::backdrop {
+  background: rgba(5, 15, 30, 0);
+  backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 260ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.neon-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.neon-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.neon-dialog[open]:where(:not([data-closing])) {
+    transform: translateY(0) scale(1);
+  }
+  @starting-style {
+    dialog.neon-dialog[open]:where(:not([data-closing])) {
+      transform: translateY(14px) scale(0.965);
+    }
+  }
+}
+
+dialog.neon-dialog[open]:where(:not([data-closing]))::backdrop {
+  background: rgba(5, 15, 30, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+@starting-style {
+  dialog.neon-dialog[open]:where(:not([data-closing]))::backdrop {
+    background: rgba(5, 15, 30, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.neon-dialog:modal,
+  dialog.neon-dialog::backdrop,
+  .mobile-nav-popover {
+    transition-duration: 100ms;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Scroll-Reveal System (progressive enhancement: visible by default)         */
+/* -------------------------------------------------------------------------- */
+.reveal-item {
+  --reveal-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-item.reveal-pending {
+    opacity: 0;
+    transition-property: opacity, transform;
+    transition-duration: 620ms;
+    transition-delay: var(--reveal-delay);
+    transition-timing-function: var(--ease-corporate);
+    will-change: opacity, transform;
+  }
+
+  .reveal-item.reveal-pending[data-reveal="fade-up"] {
+    transform: translate3d(0, 22px, 0);
+  }
+
+  .reveal-item.reveal-pending[data-reveal="fade-down"] {
+    transform: translate3d(0, -18px, 0);
+  }
+
+  .reveal-item.reveal-pending[data-reveal="fade-left"] {
+    transform: translate3d(-24px, 0, 0);
+  }
+
+  .reveal-item.reveal-pending[data-reveal="fade-right"] {
+    transform: translate3d(24px, 0, 0);
+  }
+
+  .reveal-item.reveal-pending[data-reveal="scale"] {
+    transform: scale(0.955);
+  }
+
+  .reveal-item.reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition-property: opacity, transform;
+    transition-duration: 620ms;
+    transition-delay: var(--reveal-delay);
+    transition-timing-function: var(--ease-corporate);
+  }
+}
+
+/* Native scroll-driven subtle media scale on warehouse / feature visual */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes subtle-media-settle {
+      from {
+        transform: scale(1.06);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .scroll-media-zoom {
+      animation: subtle-media-settle auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Keyframes for Hero Mount, Tab/Panel Swaps & Subtle Signals                 */
+/* -------------------------------------------------------------------------- */
+@keyframes panel-swap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes signal-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes ken-burns-slow {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes nav-underline-in {
+  from {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-panel-swap {
+    animation: panel-swap 340ms var(--ease-corporate) both;
+  }
+
+  .animate-hero-enter {
+    animation: hero-enter 650ms var(--ease-corporate) both;
+  }
+
+  .animate-hero-enter-delay-1 {
+    animation: hero-enter 650ms var(--ease-corporate) 90ms both;
+  }
+
+  .animate-hero-enter-delay-2 {
+    animation: hero-enter 650ms var(--ease-corporate) 180ms both;
+  }
+
+  .animate-hero-enter-delay-3 {
+    animation: hero-enter 650ms var(--ease-corporate) 260ms both;
+  }
+
+  .animate-signal-ping {
+    animation: signal-pulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .animate-hero-media {
+    animation: ken-burns-slow 14s ease-out forwards;
+  }
+
+  .nav-active-bar {
+    transform-origin: center;
+    animation: nav-underline-in 260ms var(--ease-corporate) both;
+  }
+}
+
+/* Elevated Corporate Card Micro-Interaction */
+.corporate-card {
+  transition: transform 260ms var(--ease-corporate),
+    box-shadow 260ms var(--ease-corporate),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .corporate-card:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+/* Smooth arrow micro-interaction inside links/buttons */
+.arrow-nudge {
+  transition: transform 200ms var(--ease-corporate);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .arrow-nudge,
+  button:hover .arrow-nudge,
+  a:hover .arrow-nudge {
+    transform: translateX(3px);
+  }
 }
 
 /* Hero Carousel scroll-snap track */
@@ -133,6 +471,15 @@ h4 {
 }
 
 /* Validate inputs strictly after interaction (:user-invalid) */
+.corporate-input {
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.corporate-input:focus-visible {
+  border-color: #0891b2;
+  box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.14);
+}
+
 .corporate-input:user-invalid {
   border-color: #b91c1c;
   background-color: #fef2f2;
@@ -144,26 +491,6 @@ h4 {
 
 .field-error-msg {
   display: none;
-}
-
-/* Native modal dialog scroll containment */
-dialog.neon-dialog:modal {
-  overscroll-behavior: contain;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  max-width: min(44rem, calc(100vw - 2rem));
-  width: 100%;
-  max-height: calc(100dvh - 2.5rem);
-  overflow: visible;
-}
-
-dialog.neon-dialog::backdrop {
-  background: rgba(5, 15, 30, 0.68);
-  backdrop-filter: blur(4px);
-  overflow: hidden;
-  overscroll-behavior: contain;
 }
 
 /* Subtle architectural grid background for authority bands */

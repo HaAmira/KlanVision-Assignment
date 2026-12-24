@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading.jsx';
+import Reveal from '../ui/Reveal.jsx';
 import { TRADE_WORKFLOW_STEPS } from '../../data/tradeData.js';
 
 /**
@@ -16,7 +17,7 @@ export default function TradeProcessSection({ onOpenModal }) {
       className="py-20 lg:py-24 bg-white"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <SectionHeading
             id="process-heading"
             eyebrow="RELANCE / Neon Trade Workflow"
@@ -29,16 +30,18 @@ export default function TradeProcessSection({ onOpenModal }) {
             className="self-start lg:self-auto shrink-0 inline-flex items-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-neon-cyan transition cursor-pointer"
           >
             Start Step 01: Submit Enquiry
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
           </button>
-        </div>
+        </Reveal>
 
         {/* Visual Horizontal/Responsive Timeline */}
         <ol className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Six-step global trade workflow">
           {TRADE_WORKFLOW_STEPS.map((item, idx) => (
-            <li
+            <Reveal
+              as="li"
               key={item.step}
-              className="relative rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 hover:border-neon-cyan/60 hover:shadow-lg hover:shadow-navy-900/5 transition"
+              delay={idx * 65}
+              className="corporate-card relative rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 hover:border-neon-cyan/60 hover:shadow-lg hover:shadow-navy-900/6"
             >
               {/* Top connector bar */}
               <div className="flex items-center gap-3 mb-5">
@@ -58,7 +61,7 @@ export default function TradeProcessSection({ onOpenModal }) {
 
               <h3 className="text-lg font-bold text-navy-900">{item.title}</h3>
               <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">{item.detail}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>

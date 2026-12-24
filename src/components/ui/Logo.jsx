@@ -11,14 +11,14 @@ export default function Logo({ variant = 'dark', className = '' }) {
   const accent = isLight ? '#22d3ee' : '#0891b2';
 
   return (
-    <span className={`inline-flex items-center gap-3 select-none ${className}`}>
+    <span className={`group inline-flex items-center gap-3 select-none ${className}`}>
       <svg
         width="38"
         height="38"
         viewBox="0 0 40 40"
         fill="none"
         aria-hidden="true"
-        className="shrink-0"
+        className="shrink-0 transition-transform duration-300 ease-out group-hover:scale-105"
       >
         <rect
           x="1"

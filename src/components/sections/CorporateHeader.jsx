@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import Logo from '../ui/Logo.jsx';
+import ScrollProgressBar from '../ui/ScrollProgressBar.jsx';
 import { NAV_LINKS } from '../../data/tradeData.js';
 
 /**
@@ -93,7 +94,7 @@ export default function CorporateHeader({ onOpenModal }) {
         Skip to main content
       </a>
 
-      <header className="site-header-bar w-full">
+      <header className="site-header-bar relative w-full">
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Corporate Logo */}
           <a href="#home" aria-label="Neon Global Trade Home" className="shrink-0">
@@ -121,7 +122,7 @@ export default function CorporateHeader({ onOpenModal }) {
                       {isCurrent && (
                         <span
                           aria-hidden="true"
-                          className="absolute inset-x-3.5 -bottom-[1px] h-[2px] rounded-full bg-neon-cyan"
+                          className="nav-active-bar absolute inset-x-3.5 -bottom-[1px] h-[2px] rounded-full bg-neon-cyan"
                         />
                       )}
                     </a>
@@ -213,6 +214,7 @@ export default function CorporateHeader({ onOpenModal }) {
             </div>
           </nav>
         </div>
+        <ScrollProgressBar />
       </header>
     </div>
   );

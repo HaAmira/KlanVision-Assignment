@@ -41,6 +41,43 @@ const MODAL_META = {
   },
 };
 
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+}
+
+async function closeTopLayer(dialog) {
+  if (!dialog || !dialog.open) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute('data-closing', '');
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 400)),
+      ]);
+    }
+    if (!dialog.hasAttribute('data-closing')) return;
+    dialog.removeAttribute('data-closing');
+  }
+  dialog.close();
+}
+
 export default function EnquiryModal({ modalState, onClose }) {
   const dialogRef = useRef(null);
   const formRef = useRef(null);
@@ -64,11 +101,12 @@ export default function EnquiryModal({ modalState, onClose }) {
       setErrorMsg('');
       setSubmitting(false);
       setPartnerRole(modalState?.role || 'buyer');
+      dialog.removeAttribute('data-closing');
       if (!dialog.open) {
         dialog.showModal();
       }
     } else if (dialog.open) {
-      dialog.close();
+      closeTopLayer(dialog);
     }
   }, [isOpen, modalState]);
 
@@ -79,10 +117,19 @@ export default function EnquiryModal({ modalState, onClose }) {
 
     const handleClose = () => {
       if (dialog.returnValue) dialog.returnValue = '';
+      dialog.removeAttribute('data-closing');
       onClose();
     };
 
+    const handleCancel = (e) => {
+      if (!supportsTopLayerExit()) {
+        e.preventDefault();
+        closeTopLayer(dialog);
+      }
+    };
+
     dialog.addEventListener('close', handleClose);
+    dialog.addEventListener('cancel', handleCancel);
 
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       let pressedOutside = false;
@@ -94,12 +141,13 @@ export default function EnquiryModal({ modalState, onClose }) {
         pressedOutside = isOutside(e);
       };
       const onUp = (e) => {
-        if (pressedOutside && isOutside(e)) dialog.close();
+        if (pressedOutside && isOutside(e)) closeTopLayer(dialog);
       };
       dialog.addEventListener('pointerdown', onDown);
       dialog.addEventListener('pointerup', onUp);
       return () => {
         dialog.removeEventListener('close', handleClose);
+        dialog.removeEventListener('cancel', handleCancel);
         dialog.removeEventListener('pointerdown', onDown);
         dialog.removeEventListener('pointerup', onUp);
       };
@@ -107,6 +155,7 @@ export default function EnquiryModal({ modalState, onClose }) {
 
     return () => {
       dialog.removeEventListener('close', handleClose);
+      dialog.removeEventListener('cancel', handleCancel);
     };
   }, [onClose]);
 
@@ -194,7 +243,7 @@ export default function EnquiryModal({ modalState, onClose }) {
           </div>
           <button
             type="button"
-            onClick={() => dialogRef.current?.close()}
+            onClick={() => closeTopLayer(dialogRef.current)}
             aria-label="Close dialog"
             className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/15 text-slate-200 hover:bg-white/10 hover:text-white transition cursor-pointer"
           >
@@ -225,7 +274,7 @@ export default function EnquiryModal({ modalState, onClose }) {
               <div className="pt-3">
                 <button
                   type="button"
-                  onClick={() => dialogRef.current?.close()}
+                  onClick={() => closeTopLayer(dialogRef.current)}
                   className="inline-flex items-center justify-center rounded-lg bg-navy-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-navy-800 transition cursor-pointer"
                 >
                   Return to Homepage
@@ -533,7 +582,7 @@ export default function EnquiryModal({ modalState, onClose }) {
                 <div className="flex items-center justify-end gap-2.5">
                   <button
                     type="button"
-                    onClick={() => dialogRef.current?.close()}
+                    onClick={() => closeTopLayer(dialogRef.current)}
                     className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
                   >
                     Cancel

@@ -1,5 +1,6 @@
 import { ArrowRight, CheckCircle2, Layers3, ShieldCheck } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading.jsx';
+import Reveal from '../ui/Reveal.jsx';
 import { PROCUREMENT_NETWORK_REASONS } from '../../data/tradeData.js';
 
 /**
@@ -17,7 +18,7 @@ export default function ProcurementNetworkSection({ onOpenModal }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Sticky Editorial Intro + Structural Snapshot */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <Reveal variant="fade-left" className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             <SectionHeading
               id="procurement-network-heading"
               eyebrow="About Neon's Sourcing Standard"
@@ -62,17 +63,19 @@ export default function ProcurementNetworkSection({ onOpenModal }) {
                 className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-white/10 hover:bg-neon-cyan border border-white/20 px-4 py-2.5 text-sm font-semibold text-white transition cursor-pointer"
               >
                 Apply as a Supply Partner
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
               </button>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right: 5 Structured Network Pillars */}
           <div className="lg:col-span-7 space-y-4">
             {PROCUREMENT_NETWORK_REASONS.map((reason, idx) => (
-              <div
+              <Reveal
                 key={reason.title}
-                className="flex items-start gap-4 sm:gap-5 rounded-2xl bg-white border border-slate-200 p-6 hover:border-neon-cyan/60 transition"
+                variant="fade-right"
+                delay={idx * 65}
+                className="corporate-card flex items-start gap-4 sm:gap-5 rounded-2xl bg-white border border-slate-200 p-6 hover:border-neon-cyan/60 hover:shadow-md"
               >
                 <div className="flex flex-col items-center shrink-0">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 text-neon-cyan border border-cyan-100">
@@ -92,7 +95,7 @@ export default function ProcurementNetworkSection({ onOpenModal }) {
                   </div>
                   <p className="mt-2 text-sm text-slate-600 leading-relaxed">{reason.detail}</p>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

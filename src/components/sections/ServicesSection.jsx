@@ -9,6 +9,7 @@ import {
   Warehouse,
 } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading.jsx';
+import Reveal from '../ui/Reveal.jsx';
 import { SERVICES } from '../../data/tradeData.js';
 
 const ICON_MAP = { Ship, Plane, Truck, Warehouse, ShieldCheck };
@@ -24,7 +25,7 @@ export default function ServicesSection({ onOpenModal }) {
   return (
     <section id="services" aria-labelledby="services-heading" className="py-20 lg:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <SectionHeading
             id="services-heading"
             eyebrow="Freight & Logistics"
@@ -37,12 +38,12 @@ export default function ServicesSection({ onOpenModal }) {
             className="self-start lg:self-auto shrink-0 inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 hover:border-neon-cyan hover:text-neon-cyan transition cursor-pointer"
           >
             Discuss Freight Requirements
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
           </button>
-        </div>
+        </Reveal>
 
         {/* 5 Service Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <Reveal delay={80} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           {SERVICES.map((service) => {
             const Icon = ICON_MAP[service.icon] || Ship;
             const isActive = service.id === selectedId;
@@ -52,10 +53,10 @@ export default function ServicesSection({ onOpenModal }) {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setSelectedId(service.id)}
-                className={`group text-left rounded-xl border p-5 transition flex flex-col justify-between min-h-[210px] cursor-pointer ${
+                className={`corporate-card group text-left rounded-xl border p-5 flex flex-col justify-between min-h-[210px] cursor-pointer ${
                   isActive
                     ? 'bg-navy-900 border-navy-900 text-white shadow-lg shadow-navy-900/15'
-                    : 'bg-surface-slate/70 border-slate-200 text-slate-900 hover:bg-white hover:border-neon-cyan/60'
+                    : 'bg-surface-slate/70 border-slate-200 text-slate-900 hover:bg-white hover:border-neon-cyan/60 hover:shadow-md'
                 }`}
               >
                 <div>
@@ -89,12 +90,13 @@ export default function ServicesSection({ onOpenModal }) {
               </button>
             );
           })}
-        </div>
+        </Reveal>
 
         {/* Active Service Scope Panel */}
         <div
+          key={activeService.id}
           aria-live="polite"
-          className="mt-6 rounded-2xl border border-slate-200 bg-surface-slate p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          className="animate-panel-swap mt-6 rounded-2xl border border-slate-200 bg-surface-slate p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
         >
           <div className="lg:col-span-5 space-y-3">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-neon-cyan">

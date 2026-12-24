@@ -8,6 +8,7 @@ import {
   Handshake,
 } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading.jsx';
+import Reveal from '../ui/Reveal.jsx';
 import { PRODUCT_CATEGORIES, TRADE_CORRIDORS } from '../../data/tradeData.js';
 import { submitPartnerApplication } from '../../services/api.js';
 
@@ -64,7 +65,7 @@ export default function GlobalNetworkSection({ onOpenModal }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left: Regional Corridors & Partnership Opportunities */}
-          <div className="lg:col-span-6 space-y-8">
+          <Reveal variant="fade-left" className="lg:col-span-6 space-y-8">
             <SectionHeading
               id="global-network-heading"
               eyebrow="Global Network"
@@ -107,10 +108,10 @@ export default function GlobalNetworkSection({ onOpenModal }) {
                 Register as Supplier
               </button>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right: Dedicated Buyer / Supplier Enquiry Form */}
-          <div className="lg:col-span-6">
+          <Reveal variant="fade-right" delay={100} className="lg:col-span-6">
             <div className="rounded-2xl border border-slate-200 bg-surface-slate p-6 sm:p-8 shadow-sm">
               <div
                 role="tablist"
@@ -158,9 +159,11 @@ export default function GlobalNetworkSection({ onOpenModal }) {
               </div>
 
               <div
+                key={activeTab}
                 id="partner-enquiry-panel"
                 role="tabpanel"
                 aria-labelledby={activeTab === 'buyer' ? 'tab-buyer-form' : 'tab-supplier-form'}
+                className="animate-panel-swap"
               >
                 <h3 className="text-lg font-bold text-navy-900">
                   {activeTab === 'buyer'
@@ -338,7 +341,7 @@ export default function GlobalNetworkSection({ onOpenModal }) {
                 )}
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
