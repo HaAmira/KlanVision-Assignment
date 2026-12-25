@@ -85,16 +85,6 @@ export default function CorporateFooter({ onOpenModal }) {
           </div>
         </div>
 
-        {/* Legal Disclaimers */}
-        <div className="py-6 border-b border-white/10 space-y-2 text-xs text-slate-400 leading-relaxed">
-          <p>
-            <strong className="text-slate-300">Trade Compliance &amp; HS Disclaimer:</strong> All product descriptions, Harmonized System chapter indicators, documentation outlines, and customs guidance presented on this homepage are provided for general informational orientation only and do not constitute legal, tax, or binding customs classification advice. Final tariff codes, duties, licensing requirements, and Incoterms must be verified for each shipment with licensed customs brokers and relevant authorities.
-          </p>
-          <p>
-            <strong className="text-slate-300">Contact &amp; Verification Notice:</strong> Placeholder corporate contact details (email, phone, hours) are configured in <code className="font-mono text-slate-300">src/data/tradeData.js</code> for deployment customization. Neon publishes no fabricated certifications, shipment counts, or client testimonials.
-          </p>
-        </div>
-
         {/* Bottom Copyright Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>&copy; {year} {BRAND.legalName}. All rights reserved.</p>
